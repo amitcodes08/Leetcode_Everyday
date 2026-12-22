@@ -1,0 +1,42 @@
+/*
+    Leetcode Link : https://leetcode.com/problems/binary-tree-maximum-path-sum/
+*/
+
+//Approach - Recursively finding the best path
+//T.C : O(n)
+//S.C : O(n)
+class Solution {
+public:
+    
+    int maxSum;
+    
+    int solve(TreeNode* root) {
+        if(root == NULL)
+            return 0;
+        
+        int l = solve(root->left);
+        int r = solve(root->right);
+        
+        int neeche_hi_milgaya_answer = l + r + root->val; //(1)
+        
+        int koi_ek_acha = max(l, r) + root->val; //(2)
+        
+        int only_root_acha = root->val; //(3)
+        
+        maxSum = max({maxSum, neeche_hi_milgaya_answer, koi_ek_acha, only_root_acha});
+        
+        
+        //most important part
+        return max(koi_ek_acha, only_root_acha);
+        
+    }
+    
+    int maxPathSum(TreeNode* root) {
+        maxSum = INT_MIN;
+        
+        solve(root);
+        
+        return maxSum;
+        
+    }
+};
